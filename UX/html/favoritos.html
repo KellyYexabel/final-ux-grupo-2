@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Favoritos - Boticas y Salud</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="header-principal">
+        <div class="header-izq">
+            <button class="menu-btn"><i class="fas fa-bars"></i></button>
+            <span class="logo-texto" onclick="window.location.href='../html/index.html'" style="cursor: pointer;">
+                <i class="fas fa-clinic-medical"></i> Boticas y Salud
+            </span>
+        </div>
+        
+        <div class="buscador-container">
+            <input type="text" id="buscador-fav" placeholder="Buscar en mis favoritos...">
+            <i class="fas fa-search search-icon"></i>
+        </div>
+        
+        <div class="header-derecha">
+            <button class="icon-btn" onclick="window.location.href=''">
+                <i class="far fa-user-circle"></i> Cuenta
+            </button>
+            <button class="icon-btn carrito-btn" onclick="window.location.href='../html/carrito.html'">
+                <i class="fas fa-shopping-cart"></i> Carrito
+                <span id="contador-carrito" class="badge-carrito" style="display: none;">0</span>
+            </button>
+        </div>
+    </header>
+
+    <nav class="nav-inferior">
+    <nav class="dropdown">
+        <button id="btnCategorias" class="dropbtn">
+          Categorías <i class="fas fa-chevron-down"></i>
+        </button>
+        <ul id="menuCategorias" class="dropdown-content">
+          <li><i class="fas fa-spa"></i> Cuidado Facial</li>
+          <li><i class="fas fa-sun"></i> Protección Solar</li>
+          <li><i class="fas fa-soap"></i> Higiene Personal</li>
+          <li><i class="fas fa-pills"></i> Vitaminas</li>
+          <li><i class="fas fa-utensils"></i> Nutrición Adulto</li>
+          <li><i class="fas fa-baby"></i> Bebé</li>
+        </ul>
+      </nav>
+        <button class="nav-btn" onclick="window.location.href='../html/pedidos.html'"><i class="fas fa-box"></i> Pedidos</button>
+        <button class="nav-btn active" onclick="window.location.href='../html/favoritos.html'"><i class="fas fa-heart"></i> Favoritos</button>
+    </nav>
+
+    <main class="home-contenido main-layout">
+        
+        <aside class="filtros-sidebar" style="display: block;">
+            <div class="filtro-header">
+                <h3>Filtros</h3>
+                <i class="fas fa-filter"></i>
+            </div>
+
+            <div class="filtro-grupo">
+                <h4>Subcategorías</h4>
+                <label><input type="checkbox" class="filtro-check" value="facial" data-filter-type="categoria"> Cuidado Facial</label>
+                <label><input type="checkbox" class="filtro-check" value="solar" data-filter-type="categoria"> Protección Solar</label>
+                <label><input type="checkbox" class="filtro-check" value="higiene" data-filter-type="categoria"> Higiene Personal</label>
+                <label><input type="checkbox" class="filtro-check" value="bucal" data-filter-type="categoria"> Higiene Bucal</label>
+                <label><input type="checkbox" class="filtro-check" value="capilar" data-filter-type="categoria"> Cuidado Capilar</label>
+                <label><input type="checkbox" class="filtro-check" value="vitaminas" data-filter-type="categoria"> Vitaminas</label>
+                <label><input type="checkbox" class="filtro-check" value="salud" data-filter-type="categoria"> Salud y Medicinas</label>
+                <label><input type="checkbox" class="filtro-check" value="nutricion" data-filter-type="categoria"> Nutrición Adulto</label>
+                <label><input type="checkbox" class="filtro-check" value="bebe" data-filter-type="categoria"> Bebé</label>
+            </div>
+
+            <div class="filtro-grupo">
+                <h4>Marcas</h4>
+                <label><input type="checkbox" class="filtro-check" value="isdin" data-filter-type="marca"> Isdin</label>
+                <label><input type="checkbox" class="filtro-check" value="eucerin" data-filter-type="marca"> Eucerin</label>
+                <label><input type="checkbox" class="filtro-check" value="secret" data-filter-type="marca"> Secret</label>
+                <label><input type="checkbox" class="filtro-check" value="colgate" data-filter-type="marca"> Colgate</label>
+                <label><input type="checkbox" class="filtro-check" value="nivea" data-filter-type="marca"> Nivea</label>
+                <label><input type="checkbox" class="filtro-check" value="h&s" data-filter-type="marca"> Head & Shoulders</label>
+                <label><input type="checkbox" class="filtro-check" value="redoxon" data-filter-type="marca"> Redoxon</label>
+                <label><input type="checkbox" class="filtro-check" value="panadol" data-filter-type="marca"> Panadol</label>
+                <label><input type="checkbox" class="filtro-check" value="abbott" data-filter-type="marca"> Abbott</label>
+                <label><input type="checkbox" class="filtro-check" value="bayer" data-filter-type="marca"> Bayer</label>
+                <label><input type="checkbox" class="filtro-check" value="huggies" data-filter-type="marca"> Huggies</label>
+            </div>
+
+            <div class="filtro-grupo">
+                <h4>Tipo de Producto</h4>
+                <label><input type="checkbox" class="filtro-check" value="regular" data-filter-type="tipo"> Regular</label>
+                <label><input type="checkbox" class="filtro-check" value="pack" data-filter-type="tipo"> Pack</label>
+                <label><input type="checkbox" class="filtro-check" value="oferta" data-filter-type="tipo"> Oferta</label>
+                <label><input type="checkbox" class="filtro-check" value="caja" data-filter-type="tipo"> Caja</label>
+            </div>
+
+            <div class="filtro-grupo">
+                <h4>Presentación</h4>
+                <label><input type="checkbox" class="filtro-check" value="frasco" data-filter-type="presentacion"> Frasco</label>
+                <label><input type="checkbox" class="filtro-check" value="tubo" data-filter-type="presentacion"> Tubo</label>
+                <label><input type="checkbox" class="filtro-check" value="barra" data-filter-type="presentacion"> Barra</label>
+                <label><input type="checkbox" class="filtro-check" value="caja" data-filter-type="presentacion"> Caja</label>
+                <label><input type="checkbox" class="filtro-check" value="botella" data-filter-type="presentacion"> Botella</label>
+                <label><input type="checkbox" class="filtro-check" value="paquete" data-filter-type="presentacion"> Paquete</label>
+            </div>
+
+            <div class="filtro-grupo">
+                <h4>Laboratorio</h4>
+                <label><input type="checkbox" class="filtro-check" value="isdin" data-filter-type="laboratorio"> Isdin Lab</label>
+                <label><input type="checkbox" class="filtro-check" value="beiersdorf" data-filter-type="laboratorio"> Beiersdorf</label>
+                <label><input type="checkbox" class="filtro-check" value="pg" data-filter-type="laboratorio"> P&G</label>
+                <label><input type="checkbox" class="filtro-check" value="colgate" data-filter-type="laboratorio"> Colgate-Palmolive</label>
+                <label><input type="checkbox" class="filtro-check" value="bayer" data-filter-type="laboratorio"> Bayer</label>
+                <label><input type="checkbox" class="filtro-check" value="gsk" data-filter-type="laboratorio"> GSK</label>
+                <label><input type="checkbox" class="filtro-check" value="abbott" data-filter-type="laboratorio"> Abbott</label>
+                <label><input type="checkbox" class="filtro-check" value="kimberly" data-filter-type="laboratorio"> Kimberly-Clark</label>
+            </div>
+        </aside>
+
+        <section class="productos-area">
+            <h2 class="titulo-seccion">Mis Favoritos</h2>
+            
+            <div id="lista-favoritos" class="carrusel-container grid-mode">
+                </div>
+        </section>
+
+    </main>
+
+    <div id="toast-fav" class="toast-fav">
+        <i class="fas fa-check-circle"></i> <span id="toast-msg">Agregado al carrito</span>
+    </div>
+
+    <div class="botones-flotantes">
+        <button class="btn-float chat"><i class="far fa-comment-dots"></i></button>
+        <a href="https://web.whatsapp.com" target="_blank" class="btn-float whatsapp"><i class="fab fa-whatsapp"></i></a>
+    </div>
+
+    <script src="../js/favoritos.js"></script>
+</body>
+</html>

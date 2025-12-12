@@ -1,0 +1,161 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+body {
+    background-color: #f0f4f8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url('../img/portada.jpg');
+    min-height: 100vh;
+    height: 60vh; 
+    background-size: cover;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 420px;
+    height: 550px;
+    position: relative;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 86, 179, 0.15);
+    overflow: hidden; 
+
+    /* Background: img/portada.jpg */
+}
+
+.login-screen {
+    width: 100%;
+    height: 100%;
+    padding: 40px 30px;
+    background: white;
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+    opacity: 0;
+}
+
+.login-screen.active {
+    transform: translateX(0);
+    opacity: 1;
+    z-index: 10;
+}
+
+h1 {
+    text-align: center;
+    color: #004481;
+    margin-bottom: 30px;
+    font-size: 26px;
+    line-height: 1.2;
+}
+
+h2 {
+    text-align: left;
+    color: #333;
+    font-size: 18px;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 14px;
+    background-color: #0056b3;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    margin-bottom: 15px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+.btn-primary:hover { background-color: #004499; }
+
+.btn-secondary {
+    width: 100%;
+    padding: 12px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    color: #555;
+    border-radius: 30px;
+    font-size: 15px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    transition: background 0.2s;
+}
+.btn-secondary:hover { background-color: #f9f9f9; }
+
+.btn-tertiary {
+    width: 100%;
+    padding: 12px;
+    background: none;
+    border: 1px solid transparent;
+    color: #0056b3;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 15px;
+}
+.btn-tertiary:hover { text-decoration: underline; }
+
+.separator-text {
+    position: relative;
+    text-align: center;
+    margin-bottom: 25px;
+}
+.separator-text hr {
+    border: 0; border-top: 1px solid #eee;
+    position: absolute; top: 50%; width: 100%; z-index: 1;
+}
+
+.separator-btn {
+    position: relative; z-index: 2;
+    background-color: #0056b3; color: white;
+    border-radius: 30px; padding: 10px 30px; border: none; font-weight: bold; cursor: pointer;
+}
+
+.form-group { margin-bottom: 20px; }
+.form-group label {
+    display: block; margin-bottom: 8px; font-size: 13px; color: #004481; font-weight: 600;
+}
+.form-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 30px;
+    border: 1px solid #b3d7ff;
+    font-size: 15px;
+    background-color: #f0f8ff;
+    outline: none;
+    transition: border 0.3s;
+}
+.form-group input:focus {
+    border-color: #0056b3;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.1);
+}
+
+.forgot-password-link {
+    display: block; text-align: right; margin-bottom: 25px;
+    color: #0056b3; font-size: 13px; text-decoration: none;
+}
+.registro-link {
+    text-align: center; font-size: 14px; margin-top: 10px; color: #666;
+}
+.link-bold {
+    color: #0056b3; font-weight: bold; text-decoration: none; cursor: pointer;
+}
+.link-bold:hover { text-decoration: underline; }
+
+.back-btn {
+    background: none; border: none;
+    color: #0056b3; font-size: 16px; font-weight: 600;
+    cursor: pointer; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 8px;
+    padding: 0;
+}
+.back-btn:hover { color: #003366; }

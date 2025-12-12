@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito - Boticas y Salud</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/carrito.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="header-principal">
+        <div class="header-izq">
+            <button class="menu-btn"><i class="fas fa-bars"></i></button>
+            <span class="logo-texto" onclick="window.location.href='../html/index.html'" style="cursor: pointer;">
+                <i class="fas fa-clinic-medical"></i> Boticas y Salud
+            </span>
+        </div>
+        <div class="header-derecha">
+            <button class="icon-btn"><i class="far fa-user-circle"></i> Cuenta</button>
+        </div>
+    </header>
+
+    <main class="carrito-container">
+
+        <section id="vista-carrito" class="vista-activa">
+            <h2 class="titulo-seccion">Mi carrito (<span id="total-items-header">0</span>)</h2>
+            
+            <div class="carrito-layout">
+                <div class="carrito-items" id="lista-carrito"></div>
+
+                <div class="resumen-card">
+                    <h3>Resumen de compra</h3>
+                    <div class="resumen-fila"><span>Subtotal</span><span id="subtotal-precio">S/ 0.00</span></div>
+                    <div class="resumen-fila descuento"><span>Costo de envío</span><span id="costo-envio">S/ 10.00</span></div>
+                    
+                    <div class="cupon-area">
+                        <input type="text" id="input-cupon" placeholder="Ingresa cupón (BOTICAS)">
+                        <button class="btn-aplicar" onclick="aplicarCupon()">Aplicar</button>
+                    </div>
+                    <p id="msg-cupon" class="msg-error"></p>
+
+                    <div class="resumen-fila descuento" id="fila-descuento" style="display: none;">
+                        <span>Descuento (20%)</span><span id="monto-descuento">- S/ 0.00</span>
+                    </div>
+
+                    <hr>
+                    <div class="resumen-total"><span>Total</span><span id="total-precio">S/ 0.00</span></div>
+                    <button class="btn-pagar" onclick="iniciarCheckout()">Ir a pagar</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="vista-checkout" style="display: none;">
+            <a href="#" class="link-regresar" onclick="volverAlCarrito()">
+                <i class="fas fa-arrow-left"></i> Regresar al carrito
+            </a>
+
+            <div class="checkout-layout">
+                <div class="checkout-steps">
+                    <div class="progress-bar">
+                        <div class="step active" id="progress-1"><div class="circle"><i class="fas fa-user"></i></div><span>Identificación</span></div>
+                        <div class="line"></div>
+                        <div class="step" id="progress-2"><div class="circle"><i class="fas fa-truck"></i></div><span>Entrega</span></div>
+                        <div class="line"></div>
+                        <div class="step" id="progress-3"><div class="circle"><i class="far fa-credit-card"></i></div><span>Pago</span></div>
+                    </div>
+
+                    <div id="step-1" class="step-content active">
+                        <h3>Identificación</h3>
+                        <form onsubmit="event.preventDefault(); validarIdentificacion();">
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <label>Tipo</label>
+                                    <select id="tipo-doc"><option value="DNI">DNI</option></select>
+                                </div>
+                                <div class="input-group grow">
+                                    <label>Número de documento (8 dígitos) *</label>
+                                    <input type="text" id="dni-cliente" maxlength="8" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="input-group grow"><label>Nombres *</label><input type="text" required></div>
+                                <div class="input-group grow"><label>Apellidos *</label><input type="text" required></div>
+                            </div>
+                            <div class="input-group"><label>Correo electrónico *</label><input type="email" required></div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" required> <label>Acepto Términos y Condiciones.</label>
+                            </div>
+                            <button type="submit" class="btn-continuar">Continuar</button>
+                        </form>
+                    </div>
+
+                    <div id="step-2" class="step-content" style="display: none;">
+                        <h3>Entrega</h3>
+                        <div class="delivery-options">
+                            <div class="delivery-card selected" onclick="seleccionarEnvio('domicilio')" id="card-domicilio">
+                                <i class="fas fa-truck"></i> <span>Envío a domicilio</span>
+                            </div>
+                            <div class="delivery-card" onclick="seleccionarEnvio('tienda')" id="card-tienda">
+                                <i class="fas fa-store"></i> <span>Retiro en tienda</span>
+                            </div>
+                        </div>
+
+                        <div id="seccion-domicilio">
+                            <button class="btn-outline" onclick="mostrarFormDireccion()">+ Agregar dirección</button>
+                            <div id="form-direccion" style="display: none; margin-top: 10px;">
+                                <div class="input-group"><label>Dirección</label><input type="text" placeholder="Av. Principal 123"></div>
+                                <div class="form-row">
+                                    <div class="input-group"><label>Número</label><input type="text"></div>
+                                    <div class="input-group grow"><label>Referencia</label><input type="text"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="seccion-tienda" style="display: none;">
+                            <label>Selecciona una botica:</label>
+                            <select class="input-full">
+                                <option>Miraflores - Av. Larco 456</option>
+                                <option>San Isidro - Av. Javier Prado 2340</option>
+                                <option>Surco - Av. Benavides 3400</option>
+                                <option>Lima Centro - Jr. de la Unión 500</option>
+                            </select>
+                        </div>
+
+                        <div class="radio-group" style="margin-top: 20px;">
+                            <p>¿Quién recibirá tu pedido?</p>
+                            <label><input type="radio" name="recibe" value="yo" onchange="toggleOtraPersona(false)" checked> Yo</label>
+                            <label><input type="radio" name="recibe" value="otro" onchange="toggleOtraPersona(true)"> Otra persona</label>
+                        </div>
+
+                        <div id="campos-otra-persona" style="display: none; margin-top: 10px; background: #f9f9f9; padding: 10px;">
+                            <div class="input-group"><label>Nombre completo</label><input type="text"></div>
+                            <div class="form-row">
+                                <div class="input-group"><label>DNI</label><input type="text" maxlength="8"></div>
+                                <div class="input-group"><label>Celular</label><input type="text"></div>
+                            </div>
+                        </div>
+
+                        <button class="btn-continuar" onclick="irAPaso(3)">Continuar</button>
+                    </div>
+
+                    <div id="step-3" class="step-content" style="display: none;">
+                        <h3>Pago</h3>
+                        <div class="payment-methods">
+                            <label class="payment-option"><input type="radio" name="pago" value="tarjeta" checked> <span>Tarjeta (Niubiz)</span></label>
+                            <label class="payment-option"><input type="radio" name="pago" value="efectivo"> <span>PagoEfectivo</span></label>
+                            <label class="payment-option"><input type="radio" name="pago" value="yape"> <span>Yape / Plin</span></label>
+                        </div>
+
+                        <div class="radio-group" style="margin-top: 20px;">
+                            <p>Comprobante</p>
+                            <label><input type="radio" name="factura" value="boleta" onchange="toggleFactura(false)" checked> Boleta</label>
+                            <label><input type="radio" name="factura" value="factura" onchange="toggleFactura(true)"> Factura</label>
+                        </div>
+
+                        <div id="campo-ruc" style="display: none; margin-top: 10px;">
+                            <div class="input-group">
+                                <label>RUC (11 dígitos)</label>
+                                <input type="text" id="ruc-input" maxlength="11" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                            </div>
+                        </div>
+
+                        <button class="btn-continuar" onclick="procesarPago()">Pagar</button>
+                    </div>
+                </div>
+
+                <div class="resumen-card sticky">
+                    <h3>Resumen final</h3>
+                    <div class="resumen-total"><span>Total</span><span id="total-checkout">S/ 0.00</span></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="modal-tarjeta" class="modal-overlay" style="display: none;">
+        <div class="modal-content pasarela">
+            <div class="modal-header">
+                <h3>Ingresa tu tarjeta</h3>
+                <button class="close-modal" onclick="cerrarModal('modal-tarjeta')">×</button>
+            </div>
+            <form onsubmit="event.preventDefault(); finalizarCompra();">
+                <div class="input-group">
+                    <label>Número de tarjeta</label>
+                    <input type="text" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                </div>
+                <div class="form-row">
+                    <div class="input-group">
+                        <label>Vencimiento (MM/AA)</label>
+                        <input type="text" placeholder="MM/AA" maxlength="5" required>
+                    </div>
+                    <div class="input-group">
+                        <label>CVV</label>
+                        <input type="password" placeholder="123" maxlength="4" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Nombre del titular</label>
+                    <input type="text" placeholder="Como aparece en la tarjeta" required>
+                </div>
+                
+                <div class="secure-badge"><i class="fas fa-lock"></i> Transacción 100% Segura</div>
+                
+                <button type="submit" class="btn-pagar-final">Pagar Ahora</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-yape" class="modal-overlay" style="display: none;">
+        <div class="modal-content yape-style">
+            <div class="yape-header">
+                <h3>¡Yapea tu pedido!</h3>
+            </div>
+            <div class="yape-body">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=YapeBoticasSalud" alt="QR Yape">
+                <p>Escanea el código QR o busca nuestro número: <strong>999 123 456</strong></p>
+                <p class="yape-monto">Total a pagar: <span id="monto-yape">S/ 0.00</span></p>
+            </div>
+            <button class="btn-yape-confirmar" onclick="finalizarCompra()">Confirmar Pago</button>
+            <button class="btn-yape-cancelar" onclick="cerrarModal('modal-yape')">Cancelar</button>
+        </div>
+    </div>
+
+    <div id="modal-efectivo" class="modal-overlay" style="display: none;">
+        <div class="modal-content efectivo-style">
+            <div class="efectivo-icon"><i class="fas fa-envelope-open-text"></i></div>
+            <h3>¡Código generado!</h3>
+            <p>Hemos enviado el código de pago CIP a tu correo electrónico.</p>
+            <p class="efectivo-nota">Tienes 24 horas para realizar el depósito en cualquier agente.</p>
+            <button class="btn-efectivo-ok" onclick="finalizarCompra()">Entendido, finalizar</button>
+        </div>
+    </div>
+
+    <div id="pantalla-exito" class="pantalla-exito" style="display: none;">
+        <div class="exito-card">
+            <i class="fas fa-check-circle check-icon"></i>
+            <h2>¡Gracias por tu compra!</h2>
+            <span class="order-num" id="codigo-pedido">N° DE PEDIDO: ...</span>
+            <p>Hemos enviado la confirmación y el detalle de tu pedido a tu correo electrónico.</p>
+            <button class="btn-continuar" onclick="localStorage.removeItem('carrito'); window.location.href='../html/index.html'">Seguir comprando</button>
+        </div>
+    </div>
+
+    <script src="../js/carrito.js"></script>
+</body>
+</html>

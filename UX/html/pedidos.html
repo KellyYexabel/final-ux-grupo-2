@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Pedidos - Boticas y Salud</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/pedidos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="header-principal">
+        <div class="header-izq">
+            <button class="menu-btn"><i class="fas fa-bars"></i></button>
+            <span class="logo-texto" onclick="window.location.href='../html/index.html'" style="cursor: pointer;">
+                <i class="fas fa-clinic-medical"></i> Boticas y Salud
+            </span>
+        </div>
+        <div class="header-derecha">
+            <button class="icon-btn"><i class="far fa-user-circle"></i> Cuenta</button>
+            <button class="icon-btn carrito-btn" onclick="window.location.href='../html/carrito.html'">
+                <i class="fas fa-shopping-cart"></i> Carrito
+                <span id="contador-carrito" class="badge-carrito" style="display: none;">0</span>
+            </button>
+        </div>
+    </header>
+
+    <nav class="nav-inferior">
+ <nav class="dropdown">
+        <button id="btnCategorias" class="dropbtn">
+          Categorías <i class="fas fa-chevron-down"></i>
+        </button>
+        <ul id="menuCategorias" class="dropdown-content">
+          <li><i class="fas fa-spa"></i> Cuidado Facial</li>
+          <li><i class="fas fa-sun"></i> Protección Solar</li>
+          <li><i class="fas fa-soap"></i> Higiene Personal</li>
+          <li><i class="fas fa-pills"></i> Vitaminas</li>
+          <li><i class="fas fa-utensils"></i> Nutrición Adulto</li>
+          <li><i class="fas fa-baby"></i> Bebé</li>
+        </ul>
+      </nav>
+        <button class="nav-btn active" onclick="window.location.href='../html/pedidos.html'"><i class="fas fa-box"></i> Pedidos</button>
+        <button class="nav-btn" onclick="window.location.href='../html/favoritos.html'"><i class="far fa-heart"></i> Favoritos</button>
+    </nav>
+
+    <main class="pedidos-container">
+        
+        <h2 class="titulo-seccion">Mis Pedidos</h2>
+
+        <div class="pedidos-layout">
+            
+            <div class="lista-pedidos" id="lista-historial">
+                <p style="text-align: center; color: #777; margin-top: 20px;">Cargando historial...</p>
+            </div>
+
+            <div class="detalle-pedido" id="detalle-panel" style="display: none;">
+                
+                <div class="detalle-header">
+                    <h3 id="det-codigo">Pedido #...</h3>
+                    <span class="estado-badge" id="det-estado">
+                        <i class="fas fa-clock"></i> En proceso
+                    </span>
+                </div>
+
+                <div class="info-entrega-card">
+                    <p><strong>Fecha:</strong> <span id="det-fecha">...</span></p>
+                    <p><strong>Tipo de entrega:</strong> <span id="det-tipo">Domicilio</span></p>
+                    <p><strong>Medio de pago:</strong> <span id="det-pago">Tarjeta</span></p>
+                </div>
+
+                <div class="productos-lista-detalle">
+                    <h4>Boticas y Salud (<span id="det-cantidad">0</span>)</h4>
+                    <div id="det-items-container"></div>
+                </div>
+
+                <button class="btn-repetir" onclick="repetirPedidoActual()">
+                    Volver a pedir
+                </button>
+
+            </div>
+
+            <div id="mensaje-vacio" class="mensaje-panel">
+                <i class="fas fa-box-open" style="font-size: 50px; color: #ccc; margin-bottom: 15px;"></i>
+                <p>Selecciona un pedido para ver el detalle</p>
+            </div>
+
+        </div>
+
+    </main>
+
+    <div id="toast-repetir" class="toast-fav">
+        <i class="fas fa-check-circle"></i> 
+        <span id="toast-msg">Productos agregados al carrito</span>
+    </div>
+
+    <div class="botones-flotantes">
+        <button class="btn-float chat"><i class="far fa-comment-dots"></i></button>
+        <a href="https://web.whatsapp.com" target="_blank" class="btn-float whatsapp"><i class="fab fa-whatsapp"></i></a>
+    </div>
+
+    <script src="../js/pedidos.js"></script>
+</body>
+</html>
